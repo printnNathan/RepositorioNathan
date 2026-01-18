@@ -3,7 +3,7 @@ import styles from "./Navbar.module.css"
 
 function Navbar() {
   return (
-   <nav className={styles.navbar}>
+    <nav className={styles.navbar}>
       <div className={styles.logo}>Nathan Nunes</div>
 
       <ul className={styles.menu}>

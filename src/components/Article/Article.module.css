@@ -1,63 +1,51 @@
-body{
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+﻿.hero {
+  margin-top: 75px;
+  padding: 100px 2rem;
+  text-align: center;
+  color: var(--white);
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  position: relative;
+  overflow: hidden;
 }
 
-.Article {
-  background-color: #6763BF;
-  width: 100%;
-  height: 80vh;
-
-  display: flex;
-  flex-direction: column; 
-  justify-content: center; 
-  align-items: center;      
-  gap: 40px;                
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+  background-size: 22px 22px;
+  opacity: 0.4;
 }
 
-.img {
-  width: 200px;
-  background-color: #f1f1f121;
-  border-radius: 50%;
-  padding: 26px;
+.content {
+  position: relative;
+  z-index: 1;
+  max-width: 850px;
+  margin: 0 auto;
 }
 
-.buttons {
-  display: flex;
-  gap: 20px;
+.content h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.2;
 }
 
-.button1,
-.button2 {
-  padding: 15px 25px;
-  border-radius: 5px;
+.content p {
+  margin: 1rem auto 2rem;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+}
+
+.cta {
+  display: inline-block;
+  padding: 1rem 2.25rem;
+  border-radius: 999px;
+  background: var(--accent-color);
+  color: var(--white);
+  text-decoration: none;
   font-weight: 700;
-  border: none;
-  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+  transition: transform 0.2s ease;
 }
 
-.button1 {
-  background-color: white;
-  color: rgb(151, 6, 151);
-}
-
-.button2 {
-  background-color: #f1f1f1;
-  color: rgb(151, 6, 151);
-}
-
-.nome{
-    color: white;
-    font-size: 70px;
-    font-weight: 650;
-}
-
-.profissao{
-    color: white;
-    font-size: 35px;
-}
-
-.tecnologias{
-    color: rgba(255, 255, 255, 0.829);
-    font-size: 25px;
-    
+.cta:hover {
+  transform: translateY(-2px);
 }

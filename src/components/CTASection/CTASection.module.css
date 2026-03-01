@@ -1,0 +1,30 @@
+﻿.ctaSection {
+  padding: 80px 2rem;
+  text-align: center;
+  color: var(--white);
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.ctaSection h2 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+}
+
+.ctaSection p {
+  margin: 1rem 0 2rem;
+  font-size: 1.1rem;
+}
+
+.button {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 1rem 2rem;
+  background: var(--accent-color);
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 700;
+}

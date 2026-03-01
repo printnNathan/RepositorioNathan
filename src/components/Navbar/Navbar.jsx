@@ -1,19 +1,57 @@
-import React from 'react';
-import styles from "./Navbar.module.css"
+﻿import { useEffect, useState } from 'react';
+import styles from './Navbar.module.css';
+
+const links = [
+  { href: '#home', label: 'Inicio' },
+  { href: '#about', label: 'Sobre' },
+  { href: '#services', label: 'Servicos' },
+  { href: '#portfolio', label: 'Portfolio' },
+  { href: '#location', label: 'Localizacao' }
+];
 
 function Navbar() {
-  return (
-    <nav className={styles.navbar}>
-      <div className={styles.logo}>Nathan Nunes</div>
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-      <ul className={styles.menu}>
-        <li><a href="/">Inicio</a></li>
-        <li><a href="/sobre">Sobre</a></li>
-        <li><a href="/sobre">Habilidades</a></li>
-        <li><a href="/projetos">Projetos</a></li>
-        <li><a href="/contato">Contato</a></li>
-      </ul>
-    </nav>
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 50);
+
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const closeMenu = () => setMenuOpen(false);
+
+  return (
+    <header className={`${styles.navbar} ${scrolled ? styles.scrolled : ''}`}>
+      <div className={styles.container}>
+        <a href="#home" className={styles.logo} onClick={closeMenu}>
+          Max Portoes
+        </a>
+
+        <button
+          className={styles.menuToggle}
+          aria-label="Abrir menu"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((prev) => !prev)}
+          type="button"
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+
+        <ul className={`${styles.menu} ${menuOpen ? styles.active : ''}`}>
+          {links.map((link) => (
+            <li key={link.href}>
+              <a href={link.href} onClick={closeMenu}>
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </header>
   );
 }
 

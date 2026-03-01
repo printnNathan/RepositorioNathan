@@ -1,131 +1,55 @@
-import React from 'react';
-import styles from "./Habilidades.module.css"
-import correto from "../../assets/icons/correto.png"
-import iconeBackEnd from "../../assets/icons/backend_icon.svg"
-import iconeBancoDeDados from "../../assets/icons/bd_icon.png"
-import iconeFerramentas from "../../assets/icons/ferramentas_icon.png"
+﻿import styles from './Habilidades.module.css';
+import portaoIcon from '../../assets/icons/backend_icon.svg';
+import gradeIcon from '../../assets/icons/segurancaIcon.png';
+import escadaIcon from '../../assets/icons/development.png';
+import corrimaoIcon from '../../assets/icons/ferramentas_icon.png';
+
+const services = [
+  {
+    title: 'Portoes Automaticos',
+    text: 'Instalacao e manutencao para residencias e empresas.',
+    icon: portaoIcon
+  },
+  {
+    title: 'Grades de Ferro',
+    text: 'Protecao para janelas, portas e fachadas com acabamento de qualidade.',
+    icon: gradeIcon
+  },
+  {
+    title: 'Escadas Metalicas',
+    text: 'Projetos sob medida com estrutura resistente e visual moderno.',
+    icon: escadaIcon
+  },
+  {
+    title: 'Corrimao',
+    text: 'Fabricacao em ferro e inox para escadas e rampas.',
+    icon: corrimaoIcon
+  }
+];
 
 function Habilidades() {
-    return (
-        <div className={styles.espaco}>
-            <span className={styles.titulo}>Habilidades Técnicas</span>
+  return (
+    <section className={styles.services} id="services">
+      <div className={styles.container}>
+        <header className={styles.title}>
+          <h2>Nossos Servicos</h2>
+          <p>Solucoes completas em serralheria</p>
+        </header>
 
-            <div className={styles.cards}>
-
-                <div className={styles.card1}>
-
-                    <div>
-                        <img src={iconeBackEnd} alt="icone de um servidor" className={styles.iconeBackEnd} />
-                    </div>
-
-
-                    <div className={styles.listando}>
-
-                        <span className={styles.subtitulo}>Backend</span>
-
-                        <ul>
-                            <li><img src={correto} alt="icone de correto" className={styles.correto} />C# / .NET Core</li>
-                        </ul>
-
-                        <ul>
-                            <li><img src={correto} alt="icone de correto" className={styles.correto} />.NET FRAMEWORK</li>
-                        </ul>
-
-
-                        <ul>
-                            <li><img src={correto} alt="icone de correto" className={styles.correto} />C# / .NET Core</li>
-                        </ul>
-
-
-                        <ul>
-                            <li><img src={correto} alt="icone de correto" className={styles.correto} />C# / .NET Core</li>
-                        </ul>
-
-
-                        <ul>
-                            <li><img src={correto} alt="icone de correto" className={styles.correto} />C# / .NET Core</li>
-                        </ul>
-
-                    </div>
-                </div>
-
-                <div className={styles.card2}>
-
-                    <div>
-                        <img src={iconeBancoDeDados} alt="icone de um servidor" className={styles.iconeBackEnd} />
-                    </div>
-
-
-                    <div className={styles.listando}>
-
-                        <span className={styles.subtitulo}>Banco de Dados</span>
-
-                        <ul>
-                            <li><img src={correto} alt="icone de correto" className={styles.correto} />C# / .NET Core</li>
-                        </ul>
-
-                        <ul>
-                            <li><img src={correto} alt="icone de correto" className={styles.correto} />.NET FRAMEWORK</li>
-                        </ul>
-
-
-                        <ul>
-                            <li><img src={correto} alt="icone de correto" className={styles.correto} />C# / .NET Core</li>
-                        </ul>
-
-
-                        <ul>
-                            <li><img src={correto} alt="icone de correto" className={styles.correto} />C# / .NET Core</li>
-                        </ul>
-
-
-                        <ul>
-                            <li><img src={correto} alt="icone de correto" className={styles.correto} />C# / .NET Core</li>
-                        </ul>
-
-                    </div>
-                </div>
-
-                <div className={styles.card3}>
-
-                    <div>
-                        <img src={iconeFerramentas} alt="icone de um servidor" className={styles.iconeBackEnd} />
-                    </div>
-
-
-                    <div className={styles.listando}>
-
-                        <span className={styles.subtitulo}>Ferramentas</span>
-
-                        <ul>
-                            <li><img src={correto} alt="icone de correto" className={styles.correto} />C# / .NET Core</li>
-                        </ul>
-
-                        <ul>
-                            <li><img src={correto} alt="icone de correto" className={styles.correto} />.NET FRAMEWORK</li>
-                        </ul>
-
-
-                        <ul>
-                            <li><img src={correto} alt="icone de correto" className={styles.correto} />C# / .NET Core</li>
-                        </ul>
-
-
-                        <ul>
-                            <li><img src={correto} alt="icone de correto" className={styles.correto} />C# / .NET Core</li>
-                        </ul>
-
-
-                        <ul>
-                            <li><img src={correto} alt="icone de correto" className={styles.correto} />C# / .NET Core</li>
-                        </ul>
-
-                    </div>
-                </div>
-            </div>
+        <div className={styles.grid}>
+          {services.map((service) => (
+            <article key={service.title} className={styles.card}>
+              <div className={styles.iconWrap}>
+                <img src={service.icon} alt="" />
+              </div>
+              <h3>{service.title}</h3>
+              <p>{service.text}</p>
+            </article>
+          ))}
         </div>
-
-    );
+      </div>
+    </section>
+  );
 }
 
 export default Habilidades;

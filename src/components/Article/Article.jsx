@@ -1,23 +1,24 @@
-import React from 'react';
-import styles from "./Article.module.css"
-import logo from "../../assets/icons/programming.svg"
+﻿import styles from './Article.module.css';
 
 function Article() {
   return (
-    <div className={styles.Article}>
-      <img src={logo} className={styles.img} />
-
-      <span className={styles.nome}>Nathan Ferreira Dos Santos Nunes</span>
-
-      <span className={styles.profissao}>Desenvolvedor BackEnd</span>
-
-      <span className={styles.tecnologias}>Especialista em C#, .NET E SQL Server</span>
-
-      <div className={styles.buttons}>
-        <button className={styles.button1}><span>Entre em Contato</span></button>
-        <button className={styles.button2}><span>Entre em Contato</span></button>
+    <section className={styles.hero} id="home">
+      <div className={styles.content}>
+        <h1>Max Portoes Automaticos</h1>
+        <p>
+          Solucoes completas em serralheria com qualidade, seguranca e
+          profissionalismo em Cajamar/SP.
+        </p>
+        <a
+          className={styles.cta}
+          href="https://wa.me/5511913686502?text=Ola!%20Gostaria%20de%20solicitar%20um%20orcamento."
+          target="_blank"
+          rel="noreferrer"
+        >
+          Solicitar Orcamento
+        </a>
       </div>
-    </div>
+    </section>
   );
 }
 

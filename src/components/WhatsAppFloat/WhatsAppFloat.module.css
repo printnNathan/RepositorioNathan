@@ -1,0 +1,29 @@
+﻿.floatButton {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  background: var(--accent-color);
+  color: var(--white);
+  font-weight: 800;
+  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.55);
+  z-index: 999;
+}
+
+.floatButton:hover {
+  transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+  .floatButton {
+    width: 52px;
+    height: 52px;
+    right: 16px;
+    bottom: 16px;
+  }
+}

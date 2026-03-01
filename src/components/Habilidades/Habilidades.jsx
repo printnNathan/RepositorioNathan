@@ -40,7 +40,7 @@ function Habilidades() {
           {services.map((service) => (
             <article key={service.title} className={styles.card}>
               <div className={styles.iconWrap}>
-                <img src={service.icon} alt="" />
+                <img src={service.icon} alt={service.title} />
               </div>
               <h3>{service.title}</h3>
               <p>{service.text}</p>

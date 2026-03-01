@@ -1,5 +1,6 @@
 ﻿import { useEffect, useState } from 'react';
 import styles from './Navbar.module.css';
+import logoMax from '../../assets/Imagens/Logo/Logo_max.jpeg';
 
 const links = [
   { href: '#home', label: 'Inicio' },
@@ -26,7 +27,8 @@ function Navbar() {
     <header className={`${styles.navbar} ${scrolled ? styles.scrolled : ''}`}>
       <div className={styles.container}>
         <a href="#home" className={styles.logo} onClick={closeMenu}>
-          Max Portoes
+          <img src={logoMax} alt="Logo Max Portoes" className={styles.logoImage} />
+          <span>Max Portoes</span>
         </a>
 
         <button

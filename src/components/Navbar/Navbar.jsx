@@ -7,6 +7,7 @@ const links = [
   { href: '#about', label: 'Sobre' },
   { href: '#services', label: 'Servicos' },
   { href: '#portfolio', label: 'Portfolio' },
+  { href: '#projetos-selecionados', label: 'Projetos' },
   { href: '#location', label: 'Localizacao' }
 ];
 
